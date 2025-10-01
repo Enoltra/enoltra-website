@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+/* Custom Colors */
+@theme {
+  --color-primary-blue: #2300ff;
+  --color-highlight-green: #c8ff00;
+}
+
+/* Custom Font Families */
+@theme {
+  --font-family-heading: "Dela Gothic One", sans-serif;
+  --font-family-body: "Darker Grotesque", sans-serif;
+}
+
+/* Custom Font Sizes */
+@theme {
+  --font-size-menu: 1.5rem;
+  --font-size-paragraph: 1.75rem;
+  --font-size-button: 1.5rem;
+  --font-size-h4: 2.5rem;
+  --font-size-h3: 3rem;
+  --font-size-h2: 5rem;
+  --font-size-h1: 14rem;
+}
+
+/* Custom Box Shadows */
+@theme {
+  --box-shadow-highlight-green: 0 10px 25px -5px rgba(200, 255, 0, 0.4),
+    0 8px 10px -6px rgba(200, 255, 0, 0.4);
+}
+
+/* Custom Heights */
+@theme {
+  --height-100svh: 100svh;
+  --height-100lvh: 100lvh;
+  --height-100dvh: 100dvh;
+
+  --min-height-100svh: 100svh;
+  --min-height-100lvh: 100lvh;
+  --min-height-100dvh: 100dvh;
+}
+
+/* Custom Keyframes */
+@keyframes card-toss {
+  0% {
+    opacity: 0;
+    transform: translateX(100%) rotate(15deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+@keyframes blurIn {
+  from {
+    filter: blur(20px);
+    opacity: 0;
+  }
+  to {
+    filter: blur(0px);
+    opacity: 1;
+  }
+}
+
+/* Custom Animations */
+@theme {
+  --animate-card-toss: card-toss 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  --animate-blur-in: blurIn 1.5s ease-out forwards;
+}
+
+/* Base Styles - Replaces your @layer base */
+@layer base {
+  body {
+    background-color: var(--color-primary-blue);
+    color: white;
+    font-family: var(--font-family-body);
+    overflow-x: hidden;
+  }
+}
+
+/* Placeholder Styles */
+::placeholder {
+  color: rgb(255 255 255 / 0.7);
+}
+
+/* Custom Utilities */
+@layer utilities {
+  /* Planet Transform - Replaces your custom plugin */
+  .planet-transform {
+    transform: translateY(5%) translateX(-65rem);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (min-width: 1280px) {
+    .planet-transform {
+      transform: translateY(5%) translateX(-70rem);
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .planet-transform {
+      transform: translateY(5%) translateX(-75rem);
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .planet-transform {
+      transform: translateY(5%) translateX(-85rem);
+    }
+  }
+
+  @media (min-width: 640px) and (max-width: 767px) {
+    .planet-transform {
+      transform: translateY(5%) translateX(-95rem);
+    }
+  }
+
+  /* Font Size Utilities with Line Height and Letter Spacing */
+  .text-h1 {
+    font-size: 3rem; /* 48px - mobile */
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  @media (min-width: 320px) {
+    .text-h1 {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (min-width: 380px) {
+    .text-h1 {
+      font-size: 2rem;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .text-h1 {
+      font-size: 3rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .text-h1 {
+      font-size: 3rem;
+    }
+  }
+
+  @media (min-width: 950px) {
+    .text-h1 {
+      font-size: 6rem;
+    }
+  }
+
+  @media (min-width: 1075px) {
+    .text-h1 {
+      font-size: 7rem;
+    }
+  }
+
+  @media (min-width: 1490px) {
+    .text-h1 {
+      font-size: 10rem;
+    }
+  }
+
+  @media (min-width: 1920px) {
+    .text-h1 {
+      font-size: 13rem;
+    }
+  }
+  @media (min-width: 2040px) {
+    .text-h1 {
+      font-size: var(--font-size-h1); /* 14rem/224px - desktop */
+    }
+  }
+
+  .text-h2 {
+    font-size: var(--font-size-h2);
+  }
+
+  .text-h3 {
+    font-size: var(--font-size-h3);
+  }
+
+  .text-h4 {
+    font-size: var(--font-size-h4);
+  }
+
+  .text-button {
+    font-size: var(--font-size-button);
+  }
+
+  .text-menu {
+    font-size: var(--font-size-menu);
+  }
+
+  .text-paragraph {
+    font-size: var(--font-size-paragraph);
+  }
+
+  /* Animation Utilities */
+  .animate-card-toss {
+    animation: var(--animate-card-toss);
+    animation-delay: var(--animation-delay, 0ms);
+  }
+
+  .animate-blur-in {
+    animation: var(--animate-blur-in);
+  }
+
+  /* Height Utilities */
+  .h-100svh {
+    height: var(--height-100svh);
+  }
+  .h-100lvh {
+    height: var(--height-100lvh);
+  }
+  .h-100dvh {
+    height: var(--height-100dvh);
+  }
+
+  .min-h-100svh {
+    min-height: var(--min-height-100svh);
+  }
+  .min-h-100lvh {
+    min-height: var(--min-height-100lvh);
+  }
+  .min-h-100dvh {
+    min-height: var(--min-height-100dvh);
+  }
+
+  /* Shadow Utilities */
+  .shadow-highlight-green {
+    box-shadow: var(--box-shadow-highlight-green);
+  }
+
+  /* Font Family Utilities */
+  .font-heading {
+    font-family: var(--font-family-heading);
+  }
+
+  .font-body {
+    font-family: var(--font-family-body);
+  }
+
+  /* Color Utilities */
+  .text-primary-blue {
+    color: var(--color-primary-blue);
+  }
+  .text-highlight-green {
+    color: var(--color-highlight-green);
+  }
+  .bg-primary-blue {
+    background-color: var(--color-primary-blue);
+  }
+  .bg-highlight-green {
+    background-color: var(--color-highlight-green);
+  }
+  .border-primary-blue {
+    border-color: var(--color-primary-blue);
+  }
+  .border-highlight-green {
+    border-color: var(--color-highlight-green);
+  }
+
+  /* Z-index utilities that might be missing */
+  .-z-1 {
+    z-index: -1;
+  }
+  .z-2 {
+    z-index: 2;
+  }
+}
